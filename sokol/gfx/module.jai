@@ -2937,6 +2937,8 @@ sg_pixel_format :: enum u32 {
     RGBA32F;
     DEPTH;
     DEPTH_STENCIL;
+    DEPTH16;
+    DEPTH32F;
     BC1_RGBA;
     BC2_RGBA;
     BC3_RGBA;
