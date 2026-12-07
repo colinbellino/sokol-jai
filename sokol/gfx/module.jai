@@ -663,7 +663,7 @@
     A typical sg_pass_action object which clears the color attachment to black
     might look like this:
 
-        const sg_pass_action = {
+        const sg_pass_action pass_action = {
             .colors[0] = {
                 .load_action = SG_LOADACTION_CLEAR,
                 .clear_value = { 0.0f, 0.0f, 0.0f, 1.0f }
@@ -680,7 +680,7 @@
                 .store_action = SG_STOREACTION_STORE,
                 .clear_value = { 0.0f, 0.0f, 0.0f, 1.0f }
             },
-            .depth = = {
+            .depth = {
                 .load_action = SG_LOADACTION_CLEAR,
                 .store_action = SG_STOREACTION_DONTCARE,
                 .clear_value = 1.0f,
@@ -694,9 +694,6 @@
 
     With the sg_pass object and sg_pass_action struct in place everything
     is ready now for the actual render pass:
-
-    Using such this prepared sg_pass_action in a swapchain pass looks like
-    this:
 
         sg_begin_pass(&(sg_pass){
             .action = pass_action,
@@ -3537,7 +3534,7 @@ sg_color_mask :: enum u32 {
     This is used in the sg_pass_action structure.
 
     The default load action for all pass attachments is SG_LOADACTION_CLEAR,
-    with the values rgba = { 0.5f, 0.5f, 0.5f, 1.0f }, depth=1.0f and stencil=0.
+    with the values rgba = { 0.0f, 0.0f, 0.0f, 1.0f }, depth=1.0f and stencil=0.
 
     If you want to override the default behaviour, it is important to not
     only set the clear color, but the 'action' field as well (as long as this
@@ -4999,6 +4996,8 @@ sg_log_item :: enum u32 {
     VALIDATE_BEGINPASS_COLORATTACHMENTVIEW_SIZES;
     VALIDATE_BEGINPASS_COLORATTACHMENTVIEW_SAMPLECOUNT;
     VALIDATE_BEGINPASS_COLORATTACHMENTVIEW_SAMPLECOUNTS_EQUAL;
+    VALIDATE_BEGINPASS_COLORATTACHMENTVIEW_INT_CLEARVALUE_RANGE;
+    VALIDATE_BEGINPASS_COLORATTACHMENTVIEW_INT_CLEARVALUE_FRACTION;
     VALIDATE_BEGINPASS_RESOLVEATTACHMENTVIEW_NO_COLORATTACHMENTVIEW;
     VALIDATE_BEGINPASS_RESOLVEATTACHMENTVIEW_ALIVE;
     VALIDATE_BEGINPASS_RESOLVEATTACHMENTVIEW_VALID;
