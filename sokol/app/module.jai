@@ -311,6 +311,12 @@
         int sapp_sample_count(void)
             Return the MSAA sample count of the default framebuffer.
 
+        const void* sapp_get_platform_window(void)
+            This is a common wrapper for getting a platform
+            specific window handle (which can then be plugged into some
+            other sokol headers). For details see sapp_macos_get_window()
+            etc...
+
         const void* sapp_metal_get_device(void)
         const void* sapp_metal_get_current_drawable(void)
         const void* sapp_metal_get_depth_stencil_texture(void)
@@ -1511,6 +1517,8 @@ sapp_get_num_dropped_files :: () -> s32 #foreign sokol_app_clib;
 sapp_get_dropped_file_path :: (index: s32) -> *u8 #foreign sokol_app_clib;
 // special run-function for SOKOL_NO_ENTRY (in standard mode this is an empty stub)
 sapp_run :: (desc: *sapp_desc) -> void #foreign sokol_app_clib;
+// return platform specific window handle (see Sapp_win32_get_window() etc...)
+sapp_get_platform_window :: () -> *void #foreign sokol_app_clib;
 // EGL: get EGLDisplay object
 sapp_egl_get_display :: () -> *void #foreign sokol_app_clib;
 // EGL: get EGLContext object
