@@ -2111,6 +2111,10 @@ sapp_android_desc :: struct {
     native_event_cb : (a0: *void) -> bool #c_call;
 }
 
+sapp_x11_desc :: struct {
+    native_event_cb : (a0: *void) -> bool #c_call;
+}
+
 sapp_desc :: struct {
     init_cb : () #c_call;
     frame_cb : () #c_call;
@@ -2147,6 +2151,7 @@ sapp_desc :: struct {
     html5 : sapp_html5_desc;
     ios : sapp_ios_desc;
     android : sapp_android_desc;
+    x11 : sapp_x11_desc;
 }
 
 /*
