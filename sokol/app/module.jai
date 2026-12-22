@@ -386,8 +386,9 @@
 
         const void* sapp_android_get_native_activity(void);
         const void* sapp_android_get_native_window(void);
-            On Android, get the native activity ANativeActivity pointer,
-            or native window ANativeWindow pointer, otherwise a null pointer.
+        const void* sapp_android_get_asset_manager(void);
+            On Android, get the native activity ANativeActivity, ANativeWindow
+            or AAssetManager pointers, otherwise a null pointer.
 
     --- Implement the frame-callback function, this function will be called
         on the same thread as the init callback, but might be on a different
@@ -1551,6 +1552,8 @@ sapp_x11_get_display :: () -> *void #foreign sokol_app_clib;
 sapp_android_get_native_activity :: () -> *void #foreign sokol_app_clib;
 // Android: get native window handle
 sapp_android_get_native_window :: () -> *void #foreign sokol_app_clib;
+// Android: get AAssetManager handle of the native activity
+sapp_android_get_asset_manager :: () -> *void #foreign sokol_app_clib;
 
 MAX_TOUCHPOINTS :: 8;
 MAX_MOUSEBUTTONS :: 3;
@@ -1910,6 +1913,8 @@ sapp_log_item :: enum u32 {
     ANDROID_NATIVE_ACTIVITY_CREATE_SUCCESS;
     ANDROID_CHOREOGRAPHER_ENABLED;
     ANDROID_CHOREOGRAPHER_UNAVAILABLE;
+    ANDROID_EGL_NO_MSAA_CONFIGS;
+    ANDROID_EGL_NO_CONFIGS;
     WGPU_DEVICE_LOST;
     WGPU_DEVICE_LOG;
     WGPU_DEVICE_UNCAPTURED_ERROR;
