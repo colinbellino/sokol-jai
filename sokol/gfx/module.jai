@@ -297,6 +297,15 @@
         Note that sg_begin_pass() will reset both the viewport and scissor
         rectangles to cover the entire framebuffer.
 
+    --- to set dynamic state (stencil-ref or blend-color)
+
+            sg_apply_stencil_ref(uint8_t sref)
+            sg_apply_blend_color(sg_color color)
+
+        Those must be called in a render pass and will change the stencil-ref
+        or blend-color of the last sg_apply_pipeline(). The next
+        sg_apply_pipeline() will then overwrite the dynamic state again.
+
     --- to populate immutable buffers and images after creation, call:
 
             sg_write_buffer_unsealed(const sg_write_buffer_desc* desc)
@@ -512,7 +521,11 @@
 
         sg_apply_viewport[f]
         sg_apply_scissor_rect[f]
+        sg_apply_stencil_ref
+        sg_apply_blend_color
         sg_draw
+        sg_draw_ex
+        sg_draw_indirect
 
     The following function may be called inside a render- or compute-pass, but
     not outside a pass:
@@ -851,13 +864,18 @@
         sg_apply_bindings()
         sg_apply_uniforms()
         sg_dispatch()
+        sg_dispatch_indirect()
 
     The following functions are disallowed inside a compute pass
     and will cause validation layer errors:
 
         sg_apply_viewport[f]()
         sg_apply_scissor_rect[f]()
+        sg_apply_stencil_ref()
+        sg_apply_blend_color()
         sg_draw()
+        sg_draw_ex()
+        sg_draw_indirect()
 
     Only special 'compute shaders' and 'compute pipelines' can be used in
     compute passes. A compute shader only has a compute-function instead
@@ -2605,6 +2623,8 @@ sg_apply_scissor_rectf :: (x: float, y: float, width: float, height: float, orig
 sg_apply_pipeline :: (pip: sg_pipeline) -> void #foreign sokol_gfx_clib;
 sg_apply_bindings :: (bindings: *sg_bindings) -> void #foreign sokol_gfx_clib;
 sg_apply_uniforms :: (ub_slot: s32, data: *sg_range) -> void #foreign sokol_gfx_clib;
+sg_apply_stencil_ref :: (sref: u8) -> void #foreign sokol_gfx_clib;
+sg_apply_blend_color :: (color: sg_color) -> void #foreign sokol_gfx_clib;
 sg_draw :: (base_element: s32, num_elements: s32, num_instances: s32) -> void #foreign sokol_gfx_clib;
 sg_draw_ex :: (base_element: s32, num_elements: s32, num_instances: s32, base_vertex: s32, base_instance: s32) -> void #foreign sokol_gfx_clib;
 sg_draw_indirect :: (buf: sg_buffer, offset: s32) -> void #foreign sokol_gfx_clib;
@@ -4265,6 +4285,8 @@ sg_trace_hooks :: struct {
     apply_pipeline : (a0: sg_pipeline, a1: *void) #c_call;
     apply_bindings : (a0: *sg_bindings, a1: *void) #c_call;
     apply_uniforms : (a0: s32, a1: *sg_range, a2: *void) #c_call;
+    apply_stencil_ref : (a0: u8, a1: *void) #c_call;
+    apply_blend_color : (a0: sg_color, a1: *void) #c_call;
     draw : (a0: s32, a1: s32, a2: s32, a3: *void) #c_call;
     draw_ex : (a0: s32, a1: s32, a2: s32, a3: s32, a4: s32, a5: *void) #c_call;
     draw_indirect : (a0: sg_buffer, a1: s32, a2: *void) #c_call;
@@ -4540,6 +4562,8 @@ sg_frame_stats :: struct {
     num_apply_viewport : u32;
     num_apply_scissor_rect : u32;
     num_apply_pipeline : u32;
+    num_apply_stencil_ref : u32;
+    num_apply_blend_color : u32;
     num_apply_bindings : u32;
     num_apply_uniforms : u32;
     num_draw : u32;
@@ -5087,6 +5111,12 @@ sg_log_item :: enum u32 {
     VALIDATE_AU_PIPELINE_SHADER_ALIVE;
     VALIDATE_AU_PIPELINE_SHADER_VALID;
     VALIDATE_AU_SIZE;
+    VALIDATE_ASREF_RENDERPASS_EXPECTED;
+    VALIDATE_ASREF_NO_PIPELINE;
+    VALIDATE_ASREF_PIPELINE_ALIVE;
+    VALIDATE_ABC_RENDERPASS_EXPECTED;
+    VALIDATE_ABC_NO_PIPELINE;
+    VALIDATE_ABC_PIPELINE_ALIVE;
     VALIDATE_DRAW_RENDERPASS_EXPECTED;
     VALIDATE_DRAW_BASEELEMENT_GE_ZERO;
     VALIDATE_DRAW_NUMELEMENTS_GE_ZERO;

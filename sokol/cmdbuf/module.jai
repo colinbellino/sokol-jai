@@ -124,6 +124,8 @@
         scb_apply_pipeline(cb, pip);
         scb_apply_bindings(cb, &(sg_bindings){ ... });
         scb_apply_uniforms(cb, ub_slot, &(sg_range){ ... });
+        scb_apply_stencil_ref(cb, ref);
+        scb_apply_blend_color(cb, color);
         scb_draw(cb, base_element, num_elements, num_instances);
         scb_draw_ex(cb, base_element, num_elements, num_instances, base_vertex, base_instance);
         scb_draw_indirect(cb, buf, offset);
@@ -349,6 +351,10 @@ scb_apply_pipeline :: (cb: scb_cmdbuf, pip: sg_pipeline) -> void #foreign sokol_
 scb_apply_bindings :: (cb: scb_cmdbuf, bindings: *sg_bindings) -> void #foreign sokol_cmdbuf_clib;
 // record apply uniforms command
 scb_apply_uniforms :: (cb: scb_cmdbuf, ub_slot: s32, data: *sg_range) -> void #foreign sokol_cmdbuf_clib;
+// record apply stencil-ref command
+scb_apply_stencil_ref :: (cb: scb_cmdbuf, sref: u8) -> void #foreign sokol_cmdbuf_clib;
+// record apply blend-color command
+scb_apply_blend_color :: (cb: scb_cmdbuf, color: sg_color) -> void #foreign sokol_cmdbuf_clib;
 // record draw command
 scb_draw :: (cb: scb_cmdbuf, base_element: s32, num_elements: s32, num_instances: s32) -> void #foreign sokol_cmdbuf_clib;
 // record draw-ex command
